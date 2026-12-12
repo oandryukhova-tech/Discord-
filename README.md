@@ -60,7 +60,7 @@ python -m bot.main
 ```
 
 ### 3. На Render (работает постоянно)
-Render → **New → Blueprint** → этот репозиторий. Бот поднимется как Background Worker с диском для базы. В форме впишите `DISCORD_TOKEN` и `GUILD_ID`.
+Render → **New → Blueprint** → этот репозиторий. Бот поднимется как Background Worker с диском для базы. В форме впишите `DISCORD_TOKEN`; ID сервера уже указан в `render.yaml`.
 
 Можно и через Docker где угодно:
 ```bash

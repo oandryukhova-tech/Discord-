@@ -1,6 +1,6 @@
 # Render Blueprint: бот работает как фоновый процесс (ему не нужен веб-адрес),
 # прогресс сотрудников хранится на постоянном диске.
-# Render → New → Blueprint → выберите этот репозиторий и впишите DISCORD_TOKEN и GUILD_ID.
+# Render → New → Blueprint → выберите этот репозиторий и впишите DISCORD_TOKEN.
 services:
   - type: worker
     name: discord-training-bot
@@ -16,7 +16,7 @@ services:
     envVars:
       - key: DISCORD_TOKEN
         sync: false
-      - key: GUILD_ID
-        sync: false
+      - key: GUILD_ID   # ID сервера: команды появляются на нём сразу
+        value: "1581341950114668627"
       - key: DB_PATH
         value: /srv/data/training.db
