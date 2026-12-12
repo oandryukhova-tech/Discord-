@@ -1,0 +1,22 @@
+# Render Blueprint: бот работает как фоновый процесс (ему не нужен веб-адрес),
+# прогресс сотрудников хранится на постоянном диске.
+# Render → New → Blueprint → выберите этот репозиторий и впишите DISCORD_TOKEN и GUILD_ID.
+services:
+  - type: worker
+    name: discord-training-bot
+    runtime: docker
+    branch: main
+    region: frankfurt
+    plan: starter
+    autoDeployTrigger: commit
+    disk:
+      name: data
+      mountPath: /srv/data
+      sizeGB: 1
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: DB_PATH
+        value: /srv/data/training.db
